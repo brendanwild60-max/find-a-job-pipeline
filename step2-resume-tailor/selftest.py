@@ -36,7 +36,7 @@ class FakeWriter:
                 {"id": bullets[0], "text": "Built it in Python and cut costs 40%" + EM + "fast."},  # invented
                 {"id": bullets[1], "text": "Set up editable prompts and sql dashboards so interrupted scans can resume."},  # posting skill
             ]}],  # experience entries omitted on purpose: must still appear
-            "cover_letter": ("I am writing to say I am passionate" + EM + "really. " * 1) + "I have 3 years of Python. " + ("This is filler text. " * 150),
+            "cover_letter": ("I am writing to say I am passionate" + EM + "really. " * 1) + "I have 3 years of SQL. " + ("This is filler text. " * 150),
             "requirements": [{"item": "Why Acme?", "type": "why_company", "draft": "Because of Acme" + EM + "s mission."},
                              {"item": "Are you authorized to work in the US?", "type": "work_authorization", "draft": "Yes, citizen."},
                              {"item": "Describe a time you led a team", "type": "short_answer", "draft": "NEEDS YOUR INPUT: no example"}],
@@ -80,7 +80,7 @@ def main():
     assert any("reverted reworded bullet" in w for w in s["warnings"]), s["warnings"]
     assert any("placeholder" in g for g in s["gaps"]), "master resume placeholders must be listed"
     assert any("sql" in w for w in s["warnings"]), "posting skill slipped into a bullet"
-    assert "python" in [t.lower() for t in s["unverified_terms"]["cover_letter"]], s["unverified_terms"]
+    assert "sql" in [t.lower() for t in s["unverified_terms"]["cover_letter"]], s["unverified_terms"]
     assert s["cover_letter_words"] <= 250
     assert tailor.graduated("I graduate in December 2026 and I am finishing my B.S.") == "I graduated in December 2026 and I finished my B.S.", tailor.graduated("I graduate in December 2026 and I am finishing my B.S.")
     assert tailor.pretty_company("rws", {"company_names": {"rws": "RWS"}}) == "RWS" and tailor.pretty_company("deepgram", {}) == "Deepgram"
@@ -103,7 +103,8 @@ def main():
                             for sec in resume["sections"] for e in sec["entries"]) + "\n<<<POSTING"
     plan, _ = tailor.apply_plan(FakeWriter().write(fake_prompt), resume, skills, tailor.tokens(master), set())
     assert any(es for es in plan["entries"].values()), "project pick should be used"
-    assert "Local AI Video" in " ".join(e["header"] for es in plan["entries"].values() for e in es)
+    first_project = next(e["header"] for sec in resume["sections"] if "PROJECT" in sec["name"] for e in sec["entries"])
+    assert first_project in [e["header"] for es in plan["entries"].values() for e in es]
     text = " ".join(v for _, v in tailor.resume_items({"name": "X"}, resume, plan, skills))
     assert all(ord(ch) < 128 for ch in text)
     assert "Google" not in text and "40%" not in text
