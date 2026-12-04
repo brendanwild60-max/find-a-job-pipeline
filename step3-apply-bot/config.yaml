@@ -1,0 +1,6 @@
+# Step 3 (apply). Reads step 1's review.yaml and step 2's packages; writes only its own run/ and sent/ folders.
+step1_dir: ..\\step1-job-search
+step2_dir: ..\\step2-resume-tailor
+daily_limit: 10     # most applications sent in one day (unconfirmed ones count too)
+submit: false       # false = fill the form and stop before Submit. Set true only when you want real sends.
+headless: false     # false = you can watch the browser

@@ -1,0 +1,27 @@
+# Resume tailor (Step 2). Reads Step 1's database read-only; never writes to it.
+
+step1_dir: ..\\step1-job-search
+# Jobs scoring at or above this are "good matches". Leave unset to reuse
+# Step 1's own output.min_score from its config.yaml.
+# min_score: 70
+
+master_resume: data/master_resume.md
+profile: data/profile.yaml
+output_dir: output
+run_dir: run              # state.json, status.json, tailor.log
+
+writer:
+  backend: claude_code    # claude_code (your Claude Code login, no API key) or ollama (local, weaker)
+  model: ""               # claude_code: empty uses Claude Code's default
+  host: http://localhost:11434   # ollama only
+  max_tokens: 6000
+
+# Display names for the greeting and headings. Board names are lowercase slugs; anything not listed is Title Cased.
+company_names:
+  rws: RWS
+  openai: OpenAI
+  snorkelai: Snorkel AI
+  scaleai: Scale AI
+  assemblyai: AssemblyAI
+  elevenlabs: ElevenLabs
+  myriad360: Myriad360

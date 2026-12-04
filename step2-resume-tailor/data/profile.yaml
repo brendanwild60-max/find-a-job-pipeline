@@ -1,0 +1,12 @@
+# Example profile used by the self-test. Replace with your own.
+name: Pat Example
+email: you@example.com
+phone: ""
+location: Springfield, IL
+links: {}
+work_authorization: ""
+skills:
+  Local AI pipelines: Ollama, ffmpeg
+preferences:
+  targets: [AI operations, automation]
+  levels: [entry-level]

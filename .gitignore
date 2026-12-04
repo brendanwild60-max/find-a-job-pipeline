@@ -1,0 +1,10 @@
+__pycache__/
+.venv/
+*.db
+run/
+output/
+sent/
+test-run/
+review.yaml
+scan-latest.json
+wide.json

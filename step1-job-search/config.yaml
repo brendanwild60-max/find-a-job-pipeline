@@ -1,0 +1,11 @@
+# Step 1 config, read by Step 2 (..\\step2-resume-tailor): which database to read and the score that counts as a good match.
+database: jobs.db
+output:
+  min_score: 60
+
+# Matching rules (step 1 only)
+max_age_days: 180         # postings older than this are dropped (a posting with no date is kept)
+blocklist: []             # company board names to never show, e.g. [acme, globex]
+# Skills you have, by the names in SKILL_VOCAB in step1_search.py. Shown as "met"; the rest a posting names are "missing".
+my_skills: [prompt writing, ai coding assistants, ollama, customer service, excel, word, powerpoint, premiere,
+            photoshop, speech-to-text, ffmpeg, communication, training, content creation]

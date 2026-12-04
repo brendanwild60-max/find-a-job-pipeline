@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITLE--></title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: one numbered column of jobs, grouped by how soon you can start; number badge at left. */
+:root{--bg:#f4f6f8;--card:#ffffff;--ink:#17202b;--muted:#5b6775;--line:#dde3ea;--accent:#1d4ed8;--ok:#0f7a4d;--okbg:#e2f4ea;--warn:#8a5a00;--warnbg:#fbefd2;
+--font-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-num:"IBM Plex Mono",ui-monospace,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151c;--card:#18202a;--ink:#e8edf3;--muted:#9aa7b6;--line:#2a3541;--accent:#7ea2ff;--ok:#6fd3a2;--okbg:#14352a;--warn:#f0c264;--warnbg:#3a2d10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151c;--card:#18202a;--ink:#e8edf3;--muted:#9aa7b6;--line:#2a3541;--accent:#7ea2ff;--ok:#6fd3a2;--okbg:#14352a;--warn:#f0c264;--warnbg:#3a2d10;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.5}
+main{max-width:860px;margin:0 auto;padding:32px 16px 56px}
+header{margin-bottom:28px}
+h1{font-size:2rem;line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--muted);margin:0 0 14px;max-width:65ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.9rem;color:var(--muted)}
+.meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+section{margin-top:34px}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+h2{font-size:1.2rem;margin:0;text-wrap:balance}
+.range{font-family:var(--font-num);font-size:.85rem;color:var(--muted)}
+.gdesc{color:var(--muted);margin:8px 0 14px;font-size:.95rem}
+.jobs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.job{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.num{font-family:var(--font-num);font-weight:600;font-size:1.25rem;color:var(--accent);min-width:2.2ch;text-align:right;font-variant-numeric:tabular-nums}
+.body{min-width:0;flex:1}
+.top{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:flex-start;justify-content:space-between}
+h3{font-size:1.05rem;margin:0;font-weight:600;text-wrap:balance}
+h3 a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px}
+h3 a:hover{color:var(--accent)}
+a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.pill{font-size:.75rem;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.s-ok{background:var(--okbg);color:var(--ok)}.s-warn{background:var(--warnbg);color:var(--warn)}
+.co{color:var(--muted);font-size:.92rem;margin-top:2px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px 18px;margin:10px 0 0}
+dl div{min-width:0}dt{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}dd{margin:0;font-size:.93rem}
+.note{margin:10px 0 0;font-size:.93rem;max-width:68ch}
+.app{display:inline-flex;gap:8px;align-items:center;margin-top:10px;font-size:.88rem;color:var(--muted);cursor:pointer}
+.job.done{opacity:.6}.job.done h3{text-decoration:line-through}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem;max-width:68ch}
+footer p{margin:0 0 8px}
+@media (max-width:420px){.job{padding:12px}.num{font-size:1.05rem}}
+</style></head><body><main>
+<header><h1><!--TITLE--></h1>
+<p class="sub"><!--SUBTITLE--></p>
+<div class="meta"><span>Checked <b><!--DATE--></b></span><span>Applied: <b id="count">0</b> of <b><!--TOTAL--></b></span></div></header>
+<!--GROUPS-->
+<footer><p><b>Status labels.</b> Employer board: seen on the employer's own job feed or page on Nov 30. Company page: seen on the company's page, but open status may not be shown. Unconfirmed: found only on a job site or a page I could not verify. Check that a job is still open and read the full posting before you apply.</p>
+<p>This is not every opening: it covers a hand-picked set of employers and a few web searches. "Up to" pay is a maximum. The Applied boxes are saved only in this browser.</p></footer>
+</main>
+<script>
+(function(){var KEY="job-search-applied",saved={};
+try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+var boxes=document.querySelectorAll("input[data-n]");
+function update(){var c=0;boxes.forEach(function(b){var on=b.checked;if(on)c++;b.closest(".job").classList.toggle("done",on)});document.getElementById("count").textContent=c}
+boxes.forEach(function(b){b.checked=!!saved[b.dataset.n];b.addEventListener("change",function(){saved[b.dataset.n]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}update()})});
+update()})();
+</script></body></html>
