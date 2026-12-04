@@ -19,7 +19,8 @@ class FakeWriter:
     """Breaks every rule on purpose, so the code has to catch it."""
 
     def write(self, prompt, name=""):
-        for secret in ("brendanwild60", "Brendan", "Atlanta"):  # personal details never reach the writer
+        # contact details never reach the writer (job locations in entry headers are resume content, so allowed)
+        for secret in ("brendanwild60", "Brendan", "github.io"):
             assert secret not in prompt, f"{secret} leaked into the prompt"
         assert "<<<POSTING" in prompt
         if "Broken Co" in prompt:
